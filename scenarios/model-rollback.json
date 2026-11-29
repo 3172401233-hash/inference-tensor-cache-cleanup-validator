@@ -1,0 +1,17 @@
+{
+  "name": "模型回滚：版本独立缓存，回滚后可安全复用旧版本",
+  "events": [
+    { "type": "request:start", "requestId": "r1", "model": "llama", "version": 1, "blocks": ["b1"] },
+    { "type": "load:complete", "requestId": "r1", "key": "weight:llama:1" },
+    { "type": "load:complete", "requestId": "r1", "key": "tensor:llama:1:block:b1" },
+    { "type": "request:complete", "requestId": "r1" },
+
+    { "type": "request:start", "requestId": "r2", "model": "llama", "version": 2, "blocks": ["b1"] },
+    { "type": "load:complete", "requestId": "r2", "key": "weight:llama:2" },
+    { "type": "load:complete", "requestId": "r2", "key": "tensor:llama:2:block:b1" },
+    { "type": "request:complete", "requestId": "r2" },
+
+    { "type": "request:start", "requestId": "r3", "model": "llama", "version": 1, "blocks": ["b1"] },
+    { "type": "request:complete", "requestId": "r3" }
+  ]
+}

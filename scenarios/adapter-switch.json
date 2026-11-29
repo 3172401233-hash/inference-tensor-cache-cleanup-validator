@@ -1,0 +1,21 @@
+{
+  "name": "LoRA Adapter 切换：同名不同版本的错误复用与延迟淘汰",
+  "events": [
+    { "type": "request:start", "requestId": "r1", "model": "llama", "version": 3, "adapter": "lora-a", "adapterVersion": 1, "blocks": ["b1"] },
+    { "type": "load:complete", "requestId": "r1", "key": "weight:llama:3" },
+    { "type": "load:complete", "requestId": "r1", "key": "adapter:lora-a:1" },
+    { "type": "load:complete", "requestId": "r1", "key": "tensor:llama:3:block:b1" },
+    { "type": "request:complete", "requestId": "r1" },
+
+    { "type": "request:start", "requestId": "r2", "model": "llama", "version": 3, "adapter": "lora-a", "adapterVersion": 2, "blocks": ["b1"] },
+    { "type": "load:complete", "requestId": "r2", "key": "adapter:lora-a:2" },
+
+    { "type": "request:start", "requestId": "r3", "model": "llama", "version": 3, "adapter": "lora-a", "adapterVersion": 2, "blocks": ["b2"] },
+
+    { "type": "adapter:switch", "adapter": "lora-a", "oldVersion": 1, "newVersion": 2, "model": "llama" },
+    { "type": "adapter:switch", "adapter": "lora-a", "oldVersion": 1, "newVersion": 2, "model": "llama" },
+
+    { "type": "request:complete", "requestId": "r2" },
+    { "type": "request:complete", "requestId": "r3" }
+  ]
+}

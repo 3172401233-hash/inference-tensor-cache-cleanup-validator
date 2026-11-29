@@ -1,0 +1,25 @@
+{
+  "name": "模型版本升级：朴素键错误复用 + 存活引用延迟淘汰",
+  "events": [
+    { "type": "request:start", "requestId": "r1", "model": "llama", "version": 1, "blocks": ["b1", "b2"] },
+    { "type": "load:complete", "requestId": "r1", "key": "weight:llama:1" },
+    { "type": "load:complete", "requestId": "r1", "key": "tensor:llama:1:block:b1" },
+    { "type": "load:complete", "requestId": "r1", "key": "tensor:llama:1:block:b2" },
+
+    { "type": "request:start", "requestId": "r2", "model": "llama", "version": 2, "blocks": ["b1", "b2"] },
+    { "type": "load:complete", "requestId": "r2", "key": "weight:llama:2" },
+    { "type": "load:complete", "requestId": "r2", "key": "tensor:llama:2:block:b1" },
+    { "type": "load:complete", "requestId": "r2", "key": "tensor:llama:2:block:b2" },
+
+    { "type": "model:switch", "model": "llama", "oldVersion": 1, "newVersion": 2 },
+
+    { "type": "request:start", "requestId": "r3", "model": "llama", "version": 2, "blocks": ["b1"] },
+
+    { "type": "cache:evict", "key": "tensor:llama:2:block:b1", "reason": "capacity-evict" },
+    { "type": "cache:evict", "key": "tensor:llama:2:block:b1", "reason": "capacity-evict" },
+
+    { "type": "request:cancel", "requestId": "r2" },
+    { "type": "request:complete", "requestId": "r1" },
+    { "type": "request:complete", "requestId": "r3" }
+  ]
+}

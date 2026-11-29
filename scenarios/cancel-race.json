@@ -1,0 +1,17 @@
+{
+  "name": "取消竞争：加载中取消释放引用、共享块保留、重复取消幂等",
+  "events": [
+    { "type": "request:start", "requestId": "r1", "model": "llama", "version": 1, "blocks": ["shared", "only-r1"] },
+    { "type": "load:complete", "requestId": "r1", "key": "weight:llama:1" },
+
+    { "type": "request:start", "requestId": "r2", "model": "llama", "version": 1, "blocks": ["shared"] },
+
+    { "type": "cache:evict", "key": "tensor:llama:1:block:shared", "reason": "capacity-evict" },
+
+    { "type": "request:cancel", "requestId": "r1" },
+    { "type": "request:cancel", "requestId": "r1" },
+
+    { "type": "load:complete", "requestId": "r2", "key": "tensor:llama:1:block:shared" },
+    { "type": "request:complete", "requestId": "r2" }
+  ]
+}

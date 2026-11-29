@@ -1,0 +1,14 @@
+{
+  "name": "inference-tensor-cache-cleanup-validator",
+  "version": "1.0.0",
+  "description": "推理引擎量化权重 / LoRA Adapter / 中间张量缓存清理验证器（纯内存模拟，不访问真实 GPU）",
+  "type": "module",
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/cli.js scenarios/version-switch-hazard.json"
+  },
+  "license": "MIT"
+}
